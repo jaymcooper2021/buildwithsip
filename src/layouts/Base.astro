@@ -2,12 +2,32 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { imagery, type Visual } from '../data/expertise';
 import '../styles/global.css';
 
-interface Props { title: string; description: string; home?: boolean; noindex?: boolean }
-const { title, description, home = false, noindex = false } = Astro.props;
-const pageTitle = home ? `Utility Construction Consulting | ${site.name}` : `${title} | SIP`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+  image?: Visual;
+}
+
+const { title, description, home = false, noindex = false, image = imagery.hero } = Astro.props;
+const pageTitle = home ? `Electrical Utility Infrastructure Consulting | ${site.brandName}` : `${title} | SIP`;
+const canonical = new URL(Astro.url.pathname, site.url);
+const organization = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': site.url + '/#organization',
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  logo: new URL('/brand/sip-horizontal.svg', site.url),
+  description: site.description,
+  ...(site.email && { email: site.email }),
+  ...(site.linkedIn && { sameAs: [site.linkedIn] }),
+}).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -15,18 +35,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#111416" />
   {noindex && <meta name="robots" content="noindex" />}
-  <link rel="canonical" href={canonical} />
-  <link rel="icon" href="/favicon.png" />
-  <meta name="theme-color" content="#191b1a" />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <link rel="icon" href="/brand/sip-favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={site.name} />
+  <meta property="og:site_name" content={site.brandName} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/images/transmission-hero.webp', Astro.site)} />
-  <meta property="og:image:alt" content="Steel transmission towers and power lines along a Southern pine corridor at dusk" />
+  <meta property="og:image" content={new URL(image.src, site.url)} />
+  <meta property="og:image:alt" content={image.alt} />
   <meta name="twitter:card" content="summary_large_image" />
+  {home && <script is:inline type="application/ld+json" set:html={organization}></script>}
   <title>{pageTitle}</title>
 </head>
 <body>

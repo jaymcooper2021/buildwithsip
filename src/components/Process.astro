@@ -1,0 +1,19 @@
+---
+import { approach } from '../data/site';
+
+const { link = false } = Astro.props;
+---
+<section class="section process-section" id="delivery-framework">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <ol class="process-grid">
+      {approach.map(([title, description], index) => (
+        <li>
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{title}</h3><p>{description}</p>
+        </li>
+      ))}
+    </ol>
+    {link && <a class="text-link" href="/approach/">Explore Our Approach</a>}
+  </div>
+</section>

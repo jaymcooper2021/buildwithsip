@@ -1,13 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import Process from '../components/Process.astro';
 import CTA from '../components/CTA.astro';
-import { approach } from '../data/site';
+import { imagery } from '../data/expertise';
+
+const principles = [
+  ['Project delivery', 'Start with the scope, schedule, work packages and dependencies. Use regular reviews to surface constraints and record decisions before the work misses a milestone.'],
+  ['Operational excellence', 'Understand the work from the field to leadership. Improve the handoffs, routines and reporting people rely on, then use feedback to assess whether the change is helping.'],
+  ['Safety and quality', 'Bring owner and contractor safety and quality requirements into planning and coordination. Track responsibilities and handoffs and escalate outstanding issues to the people authorized to resolve them.'],
+  ['Partnership and accountability', 'Agree on responsibilities and communicate how decisions are made. Share what changed, why it changed and what action each party needs to take.'],
+];
 ---
-<Base title="Our approach" description="See how SIP works with utility construction contractors to identify priorities and put practical changes to work.">
-  <PageIntro label="Our approach" title="Start with how the work gets done" description="We work with your team to understand what’s getting in the way and agree on what to tackle first." />
-  <section class="wrap steps" aria-label="How we work with contractors">
-    {approach.map((step) => <article><h2>{step.title}</h2><p>{step.detail}</p></article>)}
+<Base title="Our Approach" description="SIP’s delivery approach combines disciplined planning, operational improvement, safety and quality coordination, and clear accountability." image={imagery.advisors}>
+  <PageIntro label="Our Approach" title="Disciplined delivery, from the start" description="We agree on how the work will be managed, how decisions will be made and how the team will know it is making progress." image={imagery.advisors} />
+  <Process />
+  <section class="section">
+    <div class="wrap editorial-grid">
+      <h2>What guides our work</h2>
+      <dl class="difference-list environment-list">
+        {principles.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    </div>
   </section>
   <CTA />
 </Base>

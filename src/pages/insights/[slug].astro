@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { insights, type Insight } from '../../data/insights';
+
+export function getStaticPaths() {
+  return insights.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+interface Props { article: Insight }
+const { article } = Astro.props;
+---
+<Base title={article.title} description={article.description}>
+  <article class="wrap prose section">
+    <p class="kicker">Insights</p>
+    <h1>{article.title}</h1>
+    <p><time datetime={article.published}>{article.published}</time></p>
+    {article.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</Base>

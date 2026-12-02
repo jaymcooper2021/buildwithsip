@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CTA from '../../components/CTA.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { sectors } from '../../data/expertise';
+import { serviceLinks } from '../../data/navigation';
+
+export function getStaticPaths() {
+  return sectors.map((sector) => ({ params: { slug: sector.slug }, props: { sector } }));
+}
+
+interface Props { sector: typeof sectors[number] }
+const { sector } = Astro.props;
+const related = serviceLinks.filter(({ href }) => sector.related.some((slug) => href === `/what-we-do/${slug}/`));
+---
+<Base title={`${sector.title} Consulting`} description={sector.summary} image={sector.image}>
+  <PageIntro label="Electrical Utility Sectors" title={sector.title} description={sector.summary} image={sector.image} parent={{ label: 'Sectors', href: '/sectors/' }} />
+  <section class="section">
+    <div class="wrap editorial-grid">
+      <h2>Construction environments</h2>
+      <div class="prose">
+        <p class="lead">{sector.context}</p>
+        <dl class="difference-list environment-list">
+          {sector.environments.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section tinted"><div class="wrap editorial-grid"><h2>Where SIP can help</h2><p class="lead">{sector.support}</p></div></section>
+  <RelatedLinks title="Related professional services" links={related} />
+  <CTA />
+</Base>

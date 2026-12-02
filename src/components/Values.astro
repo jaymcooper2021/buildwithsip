@@ -1,0 +1,11 @@
+---
+import { values } from '../data/site';
+---
+<section class="section values-section" id="core-values">
+  <div class="wrap">
+    <h2>Core values</h2>
+    <dl class="values-grid">
+      {values.map(([name, description]) => <div><dt>{name}</dt><dd>{description}</dd></div>)}
+    </dl>
+  </div>
+</section>

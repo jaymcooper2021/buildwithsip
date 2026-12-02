@@ -1,0 +1,16 @@
+---
+import { standard } from '../data/site';
+---
+<section class="section standard-section" id="sip-standard">
+  <div class="wrap">
+    <h2>The SIP Standard</h2>
+    <dl class="standard-grid">
+      {standard.map(([letter, name, detail]) => (
+        <div>
+          <span aria-hidden="true">{letter}</span>
+          <dt>{name}</dt><dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

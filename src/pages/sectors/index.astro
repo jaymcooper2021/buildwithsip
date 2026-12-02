@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CTA from '../../components/CTA.astro';
+import { imagery, sectors } from '../../data/expertise';
+---
+<Base title="Electrical Utility Sectors" description="See how SIP supports distribution, transmission, substations, streetlighting and specialty utility construction through management and advisory services.">
+  <PageIntro label="Sectors" title="Electrical utility infrastructure" description="SIP’s professional services support the teams managing and delivering work across the electrical utility construction industry." image={imagery.hero} />
+  <div class="wrap overview sector-overview">
+    {sectors.map((sector) => (
+      <section class="overview-row">
+        <div class="tile-photo"><img src={sector.image.src} alt={sector.image.alt} width="722" height="472" loading="lazy" /></div>
+        <div class="prose"><h2><a href={`/sectors/${sector.slug}/`}>{sector.title}</a></h2><p>{sector.summary}</p><a class="text-link" href={`/sectors/${sector.slug}/`}>Explore {sector.title}</a></div>
+      </section>
+    ))}
+  </div>
+  <CTA />
+</Base>

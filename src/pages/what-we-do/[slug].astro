@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CTA from '../../components/CTA.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { services } from '../../data/expertise';
+import { sectorLinks } from '../../data/navigation';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: typeof services[number] }
+const { service } = Astro.props;
+const related = sectorLinks.filter(({ href }) => service.related.some((slug) => href === `/sectors/${slug}/`));
+---
+<Base title={service.title} description={`Electrical utility construction consulting. ${service.summary}`} image={service.image}>
+  <PageIntro label="Professional Services" title={service.title} description={service.summary} image={service.image} parent={{ label: 'What We Do', href: '/what-we-do/' }} />
+  <section class="section">
+    <div class="wrap editorial-grid">
+      <h2>How SIP supports your team</h2>
+      <div class="prose"><p class="lead">{service.context}</p><ul class="ruled-list">{service.support.map((item) => <li>{item}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="section tinted"><div class="wrap editorial-grid"><h2>What this support can improve</h2><p class="lead">{service.outcome}</p></div></section>
+  <RelatedLinks title="Related sectors" links={related} />
+  <CTA />
+</Base>

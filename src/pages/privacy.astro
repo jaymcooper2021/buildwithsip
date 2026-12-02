@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Policy" description="Learn how the SIP website handles inquiry drafts and data related to website access.">
+  <PageIntro label="Legal" title="Privacy Policy" description={`${site.name} website privacy information.`} />
+  <section class="section"><div class="wrap prose document">
+    <h2>Business inquiries</h2>
+    <p>The inquiry tool prepares a draft in your browser. This website does not send the fields to a submission server. A downloaded draft is stored wherever your browser saves it. If an email draft is available, it opens with your email provider, and you decide whether to send it.</p>
+    <p>If you send an inquiry to SIP, the information you choose to share can be used to respond and discuss your request. Please avoid including confidential project materials in an initial message.</p>
+    <h2>Website access</h2>
+    <p>Our hosting provider may process technical information, such as IP addresses and request details, to operate and protect the website. This site does not include advertising or analytics scripts.</p>
+    <h2>Questions</h2>
+    <p>Contact SIP using the business contact details published on our <a href="/contact/">contact page</a> when available.</p>
+  </div></section>
+</Base>

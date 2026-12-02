@@ -1,10 +1,34 @@
 ---
 import Brand from './Brand.astro';
-import { navigation, site } from '../data/site';
+import { navigation, sectorLinks, serviceLinks } from '../data/navigation';
+import { site } from '../data/site';
+import { insights } from '../data/insights';
 ---
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-top"><Brand /><nav aria-label="Footer">{navigation.map(({ href, label }) => <a href={href}>{label}</a>)}<a href="/contact/">Contact</a></nav></div>
-    <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><span>{site.domain}</span></div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Brand light />
+        <p>Consulting, management and operational advisory for electrical utility construction.</p>
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
+        {site.linkedIn && <a href={site.linkedIn}>LinkedIn</a>}
+      </div>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+        {insights.length > 0 && <a href="/insights/">Insights</a>}
+        <a href="/contact/">Contact</a>
+      </nav>
+      <nav aria-label="Professional services">
+        <h2>Professional services</h2>
+        {serviceLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+      <nav aria-label="Sectors">
+        <h2>Sectors</h2>
+        {sectorLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><a href="/privacy/">Privacy Policy</a></div>
   </div>
 </footer>

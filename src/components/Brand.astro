@@ -1,4 +1,8 @@
-<a class="brand" href="/" aria-label="Southern Infrastructure Partners home">
-  <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="brand-name"><strong>SIP</strong><span>Southern Infrastructure<br />Partners</span></span>
+---
+import { site } from '../data/site';
+
+const { light = false } = Astro.props;
+---
+<a class="brand" href="/" aria-label={`${site.brandName} home`}>
+  <img src={light ? '/brand/sip-horizontal-white.svg' : '/brand/sip-horizontal.svg'} alt="" width="280" height="42" />
 </a>

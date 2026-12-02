@@ -1,10 +1,10 @@
-# Southern Infrastructure Partners
+# Southern Infrastructure Partners website
 
-An Astro and TypeScript website for buildwithsip.com. The static build includes Home, About, Capabilities, Our Approach, Contact and a custom 404. Fonts and images are served locally.
+Astro and TypeScript source for Southern Infrastructure Partners, LLC. The site is statically generated and uses locally hosted Inter, Manrope, SVG logos and WebP imagery.
 
-## Develop locally
+## Run locally
 
-Use Node.js 22.12 or newer. Run these commands from the project root.
+Use Node.js 22.12 or newer.
 
 ```sh
 npm ci
@@ -14,35 +14,31 @@ npm run build
 npm run preview
 ```
 
-Astro writes the production site to `dist/`. The ZIP includes an already built copy. Serve it over HTTP to review it locally.
+The development server defaults to port 3000. Astro generates the static production site in `dist/`. The GitHub Actions workflow runs the type check and build on pushes and pull requests. There is no separate lint command in this project.
 
-## Deploy to Cloudflare Pages from GitHub
+## Edit the site
 
-1. Extract the ZIP. Commit the project files to your GitHub repository, including the dotfiles. The Git ignore file excludes the generated `dist/` directory.
-2. In Cloudflare, open **Workers & Pages**, choose **Create application**, select **Pages**, then connect your GitHub repository.
-3. Set the production branch to `main` or your preferred release branch. Use the repository root, build command `npm run build`, and build output directory `dist`. Set the build environment variable `NODE_VERSION` to `22`.
-4. Deploy and review the generated `pages.dev` URL. Cloudflare Pages builds on pushes. GitHub Actions checks the source and build separately.
-5. In the Pages project, open **Custom domains**, add `buildwithsip.com` and follow Cloudflare's DNS confirmation. For the apex domain, the domain and Pages project must be in the same Cloudflare account. Wait until the domain and TLS certificate are active. Check that mail DNS records still resolve if SIP uses email at this domain.
-6. Verify the homepage, capabilities links, mobile menu, inquiry draft, sitemap and an unknown URL on the custom domain.
-
-For a Cloudflare Pages Direct Upload project, upload the extracted `dist/` directory as the site root. Choose the GitHub workflow above when you want automatic builds and deployments.
-
-## Before launch
-
-- Confirm the proposed capabilities, positioning and regional coverage with SIP.
-- Add SIP's verified contact email in `src/data/site.ts` and rebuild. With an address, the form opens a draft in the visitor's email app for them to send. With the address blank, it downloads a local draft. The site has no server-side form delivery or submission storage.
-- The imagery is AI-generated and illustrative. Replace it with approved SIP project photography if available and update the matching alt text. The included Barlow Condensed and DM Sans fonts use the SIL Open Font License.
-- The SIP mark is a proposed identity created for this design. Replace it with the approved mark if one exists.
-
-## Where to make changes
-
-| Change | Location |
+| Change | File or folder |
 | --- | --- |
-| Company details, navigation, capability descriptions and approach | `src/data/site.ts` |
-| Headings, page copy and section order | `src/pages/` |
-| Logo, menus, footer and reusable sections | `src/components/` |
-| Shared SEO metadata and page shell | `src/layouts/Base.astro` |
-| Colors, typography, spacing and breakpoints | `src/styles/global.css` |
-| Images, fonts, crawler policy and Cloudflare headers | `public/` |
+| Company identity, contact fields, approved mission, vision, values and approach | `src/data/site.ts` |
+| Professional services, sectors, image references and related links | `src/data/expertise.ts` |
+| Main menu organization | `src/data/navigation.ts` |
+| Approved articles | `src/data/insights.ts` |
+| Layout, tokens, type, spacing and breakpoints | `src/styles/global.css` |
+| Page layouts and copy | `src/pages/` |
+| Shared shell and SEO defaults | `src/layouts/Base.astro` |
+| Wordmark variations | `public/brand/` |
+| Image files and license records | `public/images/` and `docs/image-register.md` |
 
-For AI-assisted changes, share this repository and name the page or section, the new copy or visual reference, and any brand requirements. Example request: “On Capabilities, replace the Site Development description with the approved copy and update the associated photo and alt text. Run the Astro check and production build.”
+Insights stays out of the menu, footer and sitemap until the collection contains approved content. Dates should use ISO format. Review qualification-sensitive service copy before placing it in the collection.
+
+## Deploy after approval
+
+1. Review the redesign branch and [publication checklist](docs/publication-checklist.md).
+2. Push the review branch to GitHub if a shared branch or Cloudflare branch preview is needed. A pull request against `main` can be reviewed before merging. Keep `main` pointed at the currently approved production release until sign-off.
+3. After approval, merge to `main`. The existing Cloudflare Pages project builds using `npm run build` with `dist` as the output directory. Keep the project root blank, the production branch set to `main`, and `NODE_VERSION` set to `22`.
+4. Verify the new release on the Pages hostname and `buildwithsip.com`. Check the sitemap, five service and five sector pages, the mobile menu, inquiry flow and a missing page.
+
+The current inquiry tool supports a local text download or a visitor-controlled email draft when a verified inbox is configured. To adopt a server-backed form, obtain approval for the integration, update the privacy notice and Cloudflare policy, and verify delivery before claiming that the form submits messages.
+
+For implementation details, see the [redesign notes](docs/redesign.md).

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { insights } from '../../data/insights';
+
+---
+<Base title="Insights" description="Perspectives on utility construction, project delivery and operational performance from Southern Infrastructure Partners." noindex={insights.length === 0}>
+  <section class="section"><div class="wrap prose">
+    <h1>Insights</h1>
+    {insights.length > 0 ? (
+      <ul class="link-list">{insights.map(({ title, slug }) => <li><a class="text-link" href={`/insights/${slug}/`}>{title}</a></li>)}</ul>
+    ) : <p>Industry perspectives and company updates will appear here when available.</p>}
+  </div></section>
+</Base>

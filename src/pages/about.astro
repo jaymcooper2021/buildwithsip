@@ -2,17 +2,30 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import CTA from '../components/CTA.astro';
+import Standard from '../components/Standard.astro';
+import Values from '../components/Values.astro';
+import { imagery } from '../data/expertise';
+import { site } from '../data/site';
 ---
-<Base title="About" description="Meet Southern Infrastructure Partners, a consulting group with a project management background and experience in finance, operations and marketing.">
-  <PageIntro label="About SIP" title="Project management is where we started" description="Southern Infrastructure Partners is a consulting group for utility construction contractors." />
-  <section class="wrap split">
-    <img src="/images/distribution-powerline.webp" alt="Bucket truck and overhead distribution lines in a utility corridor" width="722" height="472" />
-    <div>
-      <p class="eyebrow">How that shapes our work</p>
-      <h2>We look at the job and the business together.</h2>
-      <p>Project management taught us how much depends on what happens between the field and the office. Our experience in business finance, operations and marketing helps us see how those decisions affect the work a contractor can take on and deliver.</p>
-      <a class="text-link" href="/approach/">Read about our approach</a>
+<Base title="About Southern Infrastructure Partners" description="Learn about SIP’s Mississippi roots and its approach to electrical utility infrastructure consulting and construction management." image={imagery.advisors}>
+  <PageIntro label="Who We Are" title="About SIP" description="Southern Infrastructure Partners is a Mississippi-based professional services firm focused on electrical utility construction." image={imagery.advisors} />
+  <section class="section">
+    <div class="wrap editorial-grid">
+      <h2>Grounded in project delivery.</h2>
+      <div class="prose">
+        <p class="lead">Our background is in project management. We use that experience to help teams connect decisions about scope, cost, schedule and resources to what is happening in the field.</p>
+        <p>We work with investor-owned utilities, electric cooperatives, municipal and public power organizations, infrastructure owners, and prime and specialty contractors. Our role can be an extension of the customer’s project management, project controls or operational leadership team.</p>
+        <p>Our name also nods to Mississippi’s nickname, “The Sip.” It reflects where we’re rooted and our ambition to become a trusted partner across the electrical utility industry.</p>
+      </div>
     </div>
   </section>
+  <section class="section tinted" id="mission-and-vision">
+    <div class="wrap two-col">
+      <div><h2>Mission</h2><p class="lead">{site.mission}</p></div>
+      <div><h2>Vision</h2><p class="lead">{site.vision}</p></div>
+    </div>
+  </section>
+  <Values />
+  <Standard />
   <CTA />
 </Base>

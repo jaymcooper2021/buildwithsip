@@ -1,21 +1,50 @@
 ---
 import Brand from './Brand.astro';
-import { navigation } from '../data/site';
-const path = Astro.url.pathname;
+import NavItems from './NavItems.astro';
 ---
 <header class="header">
   <div class="wrap header-inner">
     <Brand />
-    <nav class="desktop-nav" aria-label="Main">
-      {navigation.map(({ href, label }) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-      <a class="button outline" href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>Menu<span class="menu-mark" aria-hidden="true"></span></button>
+    <nav class="navigation" id="primary-navigation" aria-label="Main">
+      <NavItems />
     </nav>
-    <details class="mobile-nav">
-      <summary>Menu</summary>
-      <nav aria-label="Mobile main">
-        {navigation.map(({ href, label }) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-        <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
-      </nav>
-    </details>
   </div>
 </header>
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.mobile-toggle');
+  const nav = header?.querySelector<HTMLElement>('.navigation');
+
+  if (header && toggle && nav) {
+    const closeGroups = () => nav.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((group) => { group.open = false; });
+    const setMobile = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (!open) closeGroups();
+    };
+
+    toggle.hidden = false;
+    header.classList.add('has-menu');
+    toggle.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const group = nav.querySelector<HTMLDetailsElement>('details[open]');
+      if (group) {
+        group.open = false;
+        group.querySelector('summary')?.focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
+        setMobile(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !header.contains(event.target)) setMobile(false);
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) setMobile(false);
+    });
+    window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMobile(false));
+  }
+</script>

@@ -1,55 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
-import { capabilities, sectors } from '../data/site';
+import Process from '../components/Process.astro';
+import Values from '../components/Values.astro';
+import Standard from '../components/Standard.astro';
+import { imagery, sectors, services } from '../data/expertise';
+import { site } from '../data/site';
+
+const positioning = [
+  ['Practical industry knowledge', 'Advice shaped by the way utility projects are planned, staffed, sequenced and managed.'],
+  ['Disciplined execution', 'Clear responsibilities, regular reporting and early conversations about cost, schedule and risk.'],
+  ['Accountable partnerships', 'Work alongside owner and contractor teams, share the basis for decisions and build practices the team can carry forward.'],
+];
 ---
-<Base title="Home" home description="Southern Infrastructure Partners advises utility construction contractors on project management, business finance, operations and marketing.">
+<Base title="Home" home description={site.description}>
   <section class="hero">
-    <img class="hero-image" src="/images/transmission-hero.webp" alt="" fetchpriority="high" width="1536" height="1024" />
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Utility contractor consulting</p>
-      <h1>Built for utility<br class="desktop-break" /> contractors<span>.</span></h1>
-      <p class="hero-deck">SIP helps utility construction contractors manage projects, understand their numbers, improve operations and market their work.</p>
-      <div class="actions">
-        <a class="button" href="/capabilities/">Explore our services</a>
-        <a class="button outline" href="/contact/">Talk with SIP</a>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">{site.industry}</p>
+        <h1>{site.slogan.map((line) => <span>{line}{' '}</span>)}</h1>
+      </div>
+      <div class="hero-support">
+        <p>{site.description}</p>
+        <div class="actions">
+          <a class="button button-dark" href="/what-we-do/">Explore Our Expertise</a>
+          <a class="text-link" href="/about/">Get to Know SIP</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src={imagery.hero.src} srcset="/images/grid-overview-small.webp 800w, /images/grid-overview.webp 1680w" sizes="100vw" alt={imagery.hero.alt} width="1680" height="1120" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section intro-section">
+    <div class="wrap editorial-grid">
+      <div><p class="kicker">Who We Are</p><h2>Expertise that drives execution.</h2></div>
+      <div class="prose">
+        <p class="lead">Southern Infrastructure Partners is a specialized professional services firm supporting the electrical utility construction industry. We bring practical operational insight, disciplined project management and a partnership-driven approach to helping organizations improve performance and deliver dependable results.</p>
+        <p>Our focus extends beyond individual projects to the systems, processes and decisions that drive successful operations.</p>
+        <a class="text-link" href="/about/">About SIP</a>
       </div>
     </div>
   </section>
-  <section class="intro wrap">
-    <div><p class="eyebrow">Our background</p><h2>We come from project management.</h2></div>
-    <div>
-      <p>We know what it takes to coordinate a job and how quickly a decision in the field can affect the business. We bring that perspective to the way contractors plan work, track costs, run their teams and pursue new opportunities.</p>
-      <a class="text-link" href="/about/">Get to know SIP</a>
+
+  <section class="section expertise-section">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="kicker">What We Do</p><h2>Our expertise</h2></div><a class="text-link" href="/what-we-do/">View All Services</a></div>
+      <div class="expertise-grid">
+        <div class="editorial-photo"><img src={imagery.advisors.src} alt={imagery.advisors.alt} width="1200" height="800" loading="lazy" /></div>
+        <ul class="service-index">
+          {services.map((service) => (
+            <li><a href={`/what-we-do/${service.slug}/`}>
+              <span><strong>{service.title}</strong><span>{service.summary}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
-  <section class="cap-section">
+
+  <section class="section sectors-section">
     <div class="wrap">
-      <p class="eyebrow">Consulting services</p>
-      <h2>Where we can help.</h2>
-      <div class="card-grid">
-        {capabilities.map((item) => (
-          <a class="card" href={`/capabilities/#${item.slug}`}>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
+      <div class="section-heading">
+        <div><p class="kicker">The Sectors We Support</p><h2>Focused expertise across electrical utility infrastructure.</h2></div>
+        <a class="text-link" href="/sectors/">View All Sectors</a>
+      </div>
+      <p class="sector-intro">We support owners and contractors with planning, oversight and project controls across five electrical utility construction environments.</p>
+      <div class="sector-grid">
+        {sectors.map((sector) => (
+          <a class="sector-tile" href={`/sectors/${sector.slug}/`}>
+            <div class="tile-photo"><img src={sector.image.src} alt={sector.image.alt} loading="lazy" /></div>
+            <div class="tile-caption"><h3>{sector.title}</h3></div>
           </a>
         ))}
       </div>
     </div>
   </section>
-  <section class="sector-section">
-    <div class="wrap">
-      <p class="eyebrow">Who we advise</p>
-      <h2>Contractors who build the grid.</h2>
-      <div class="sector-grid">
-        {sectors.map((sector) => (
-          <figure class="sector">
-            <img src={sector.image} alt={sector.alt} width="722" height="472" loading="lazy" />
-            <figcaption>{sector.title}</figcaption>
-          </figure>
-        ))}
-      </div>
+
+  <section class="section difference-section">
+    <div class="wrap editorial-grid">
+      <div><p class="kicker">The SIP Difference</p><h2>More than oversight.<br />A partner in performance.</h2></div>
+      <dl class="difference-list">
+        {positioning.map(([title, detail]) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+      </dl>
     </div>
   </section>
+
+  <Process link />
+  <Values />
+  <Standard />
   <CTA />
 </Base>

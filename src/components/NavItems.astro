@@ -1,0 +1,29 @@
+---
+import { navigation } from '../data/navigation';
+import { insights } from '../data/insights';
+
+const currentPath = Astro.url.pathname;
+---
+{navigation.map((item) => {
+  const active = currentPath.startsWith(item.href);
+  return 'links' in item && item.links ? (
+    <details class="nav-group" name="section-nav">
+      <summary class:list={['nav-label', { 'is-active': active }]}>{item.label}<span class="chevron" aria-hidden="true"></span></summary>
+      <div class="mega">
+        <div class="mega-inner">
+          <div class="mega-intro">
+            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
+            <p>{item.description}</p>
+          </div>
+          <ul>
+            {item.links.map(({ href, label }) => (
+              <li><a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </details>
+  ) : <a class:list={['nav-label', { 'is-active': active }]} href={item.href} aria-current={active ? 'page' : undefined}>{item.label}</a>;
+})}
+{insights.length > 0 && <a class="nav-label" href="/insights/" aria-current={currentPath.startsWith('/insights/') ? 'page' : undefined}>Insights</a>}
+<a class="button button-dark nav-contact" href="/contact/" aria-current={currentPath === '/contact/' ? 'page' : undefined}>Contact</a>
