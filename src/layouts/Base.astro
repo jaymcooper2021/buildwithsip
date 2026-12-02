@@ -6,7 +6,7 @@ import '../styles/global.css';
 
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean }
 const { title, description, home = false, noindex = false } = Astro.props;
-const pageTitle = home ? site.name : `${title} | SIP`;
+const pageTitle = home ? `Utility Construction Consulting | ${site.name}` : `${title} | SIP`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>

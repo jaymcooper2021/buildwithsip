@@ -4,10 +4,18 @@ import PageIntro from '../components/PageIntro.astro';
 import CTA from '../components/CTA.astro';
 import { capabilities } from '../data/site';
 ---
-<Base title="Capabilities" description="Explore SIP’s focus areas in site development, civil infrastructure and project partnerships.">
-  <PageIntro label="Capabilities" title="What we build around" description="Three areas of focus for the work that happens before, below and around the finished project." />
+<Base title="Consulting services" description="Explore SIP’s project management, business finance, operations and marketing consulting for utility construction contractors.">
+  <PageIntro label="Consulting services" title="Support for the work behind the work" description="Start with the challenge in front of you, whether it’s on one job or across the business." />
   <div class="wrap detail-list">
-    {capabilities.map((item) => <section class="split" id={item.slug}><img src={item.image} alt={item.alt} width="722" height="472" loading="lazy" /><div><h2>{item.title}</h2><p>{item.detail}</p></div></section>)}
+    {capabilities.map((item) => (
+      <section class="split service-detail" id={item.slug}>
+        <div><h2>{item.title}</h2><p>{item.detail}</p></div>
+        <div class="service-topics">
+          <h3>Areas of support</h3>
+          <ul>{item.topics.map((topic) => <li>{topic}</li>)}</ul>
+        </div>
+      </section>
+    ))}
   </div>
   <CTA />
 </Base>

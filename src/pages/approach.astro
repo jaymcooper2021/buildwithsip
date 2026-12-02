@@ -4,9 +4,9 @@ import PageIntro from '../components/PageIntro.astro';
 import CTA from '../components/CTA.astro';
 import { approach } from '../data/site';
 ---
-<Base title="Our approach" description="Learn how SIP thinks through site conditions, project scope and coordination.">
-  <PageIntro label="Our approach" title="Get the groundwork right" description="A practical way to move from an initial conversation to a clearer project plan." />
-  <section class="wrap steps" aria-label="How we approach a project">
+<Base title="Our approach" description="See how SIP works with utility construction contractors to identify priorities and put practical changes to work.">
+  <PageIntro label="Our approach" title="Start with how the work gets done" description="We work with your team to understand what’s getting in the way and agree on what to tackle first." />
+  <section class="wrap steps" aria-label="How we work with contractors">
     {approach.map((step) => <article><h2>{step.title}</h2><p>{step.detail}</p></article>)}
   </section>
   <CTA />
