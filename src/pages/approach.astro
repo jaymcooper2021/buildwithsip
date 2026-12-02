@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CTA from '../components/CTA.astro';
+import { approach } from '../data/site';
+---
+<Base title="Our approach" description="Learn how SIP thinks through site conditions, project scope and coordination.">
+  <PageIntro label="Our approach" title="Get the groundwork right" description="A practical way to move from an initial conversation to a clearer project plan." />
+  <section class="wrap steps" aria-label="How we approach a project">
+    {approach.map((step) => <article><h2>{step.title}</h2><p>{step.detail}</p></article>)}
+  </section>
+  <CTA />
+</Base>

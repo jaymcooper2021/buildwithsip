@@ -1,0 +1,10 @@
+---
+import Brand from './Brand.astro';
+import { navigation, site } from '../data/site';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top"><Brand /><nav aria-label="Footer">{navigation.map(({ href, label }) => <a href={href}>{label}</a>)}<a href="/contact/">Contact</a></nav></div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><span>{site.domain}</span></div>
+  </div>
+</footer>

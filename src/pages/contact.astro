@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Prepare a site development or civil infrastructure project inquiry for Southern Infrastructure Partners.">
+  <PageIntro label="Contact" title="Build with SIP" description="Tell us where your project stands and what you need to figure out next." />
+  <section class="wrap contact-layout">
+    <div><h2>Project inquiries</h2><p>Include the location, anticipated scope and schedule, along with any constraints that could affect the work.</p>
+    {site.email ? <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a> : <p class="notice">This preview lets you download an inquiry draft. SIP’s contact address will be added before launch.</p>}</div>
+    <form id="inquiry" method="post" data-email={site.email}>
+      <label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" />
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
+      <label for="location">Project location</label><input id="location" name="location" maxlength="200" />
+      <label for="details">Project details</label><textarea id="details" name="details" rows="5" required maxlength="3000"></textarea>
+      <button class="button" type="submit" disabled>{site.email ? 'Open email draft' : 'Download inquiry draft'}</button>
+      <p id="inquiry-status" role="status"></p>
+      <noscript><p>Enable JavaScript to prepare your inquiry draft.</p></noscript>
+    </form>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#inquiry');
+  const status = document.querySelector('#inquiry-status');
+  form?.querySelector("button")?.removeAttribute("disabled");
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const body = [
+      `Name: ${values.get('name')}`,
+      `Email: ${values.get('email')}`,
+      `Project location: ${values.get('location') || 'To be confirmed'}`,
+      '',
+      String(values.get('details')),
+    ].join('\n');
+    if (form.dataset.email) {
+      window.location.href = `mailto:${form.dataset.email}?subject=Project%20inquiry&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = 'Your draft will open in your email app for review.';
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sip-project-inquiry.txt';
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (status) status.textContent = 'Your inquiry draft is ready to save.';
+  });
+</script>

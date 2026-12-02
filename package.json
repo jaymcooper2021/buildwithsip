@@ -1,0 +1,1 @@
+{"name":"build-with-sip","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.12.0"},"scripts":{"dev":"astro dev --host 0.0.0.0 --port 3000","build":"astro build","check":"astro check","preview":"astro preview"},"dependencies":{"@astrojs/sitemap":"^3.7.7","astro":"^6.4.8"},"devDependencies":{"@astrojs/check":"^0.9.12","typescript":"^6.0.3"}}

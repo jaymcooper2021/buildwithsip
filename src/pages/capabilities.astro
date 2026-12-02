@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CTA from '../components/CTA.astro';
+import { capabilities } from '../data/site';
+---
+<Base title="Capabilities" description="Explore SIP’s focus areas in site development, civil infrastructure and project partnerships.">
+  <PageIntro label="Capabilities" title="What we build around" description="Three areas of focus for the work that happens before, below and around the finished project." />
+  <div class="wrap detail-list">
+    {capabilities.map((item) => <section class="split" id={item.slug}><img src={item.image} alt={item.alt} width="722" height="472" loading="lazy" /><div><h2>{item.title}</h2><p>{item.detail}</p></div></section>)}
+  </div>
+  <CTA />
+</Base>
